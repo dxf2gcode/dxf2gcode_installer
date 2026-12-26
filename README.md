@@ -1,6 +1,6 @@
 ```
 #################################
-# dxf2gcode Install Script V6.9 #
+# dxf2gcode Install Script V7.0 #
 #   for Debian & Arch based OS  #
 #      by Daniel Luginbuehl     #
 #   webmaster@ltspiceusers.ch   #

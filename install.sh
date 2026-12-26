@@ -2,7 +2,7 @@
 
 echo ""
 echo "#################################"
-echo "# dxf2gcode Install Script V6.9 #"
+echo "# dxf2gcode Install Script V7.0 #"
 echo "#   for Debian & Arch based OS  #"
 echo "#      by Daniel Luginbuehl     #"
 echo "#   webmaster@ltspiceusers.ch   #"
@@ -46,6 +46,12 @@ BACKUP_TMPDIR=$(mktemp -d)
 
 INSTALL_QT6=true
 
+exit1() {
+    echo "${RED}The script will end in 5 seconds${NC}"
+    sleep 5
+    exit 1
+}
+
 ## Exit mit Restore
 exit_restore() {
     local backup="$BACKUP_TMPDIR/dxf2gcode"
@@ -74,21 +80,19 @@ exit_restore() {
         echo "${RED}Temporary backup directory was kept: $BACKUP_TMPDIR${NC}"
     fi
 
-    exit 1
+    exit1
 }
 
 ## Nicht als root Überprüfung
 if [ "$(id -u)" -eq 0 ]; then
     echo "${RED}This script must NOT be executed as root or via sudo!${NC}"
     echo
-    exit 1
+    exit1
 fi
 
 if ! hash "$pyversion"; then
     echo "${RED}$pyversion is not installed"
-    echo "Script ends in 8 seconds${NC}"
-    sleep 8
-    exit 1
+    exit1
 fi
 
 echo "${GREEN}Installed Python version:"
@@ -107,15 +111,14 @@ REQUIRED_MINOR=9
 if [ "$MAJOR" -lt "$REQUIRED_MAJOR" ] || { [ "$MAJOR" -eq "$REQUIRED_MAJOR" ] && [ "$MINOR" -lt "$REQUIRED_MINOR" ]; }; then
     echo "${RED}Error: Python ${REQUIRED_MAJOR}.${REQUIRED_MINOR} or higher is required (found $PYVER)."
     echo "Please install a modern Python version.${NC}"
-    sleep 8
-    exit 1
+    exit1
 fi
 
 ## Aktion bei existierender Installation
 if [ -e "$HOME/dxf2gcode" ] || [ -L "$HOME/dxf2gcode" ]; then
     if [ ! -d "$HOME/dxf2gcode" ]; then
         echo "${RED}Error: $HOME/dxf2gcode exists but is not a directory.${NC}"
-        exit 1
+        exit1
     fi
 
     echo "${LIGHTCYAN}$HOME/dxf2gcode directory exists."
@@ -132,7 +135,7 @@ if [ -e "$HOME/dxf2gcode" ] || [ -L "$HOME/dxf2gcode" ]; then
                 if ! mv "$HOME/dxf2gcode" "$BACKUP_TMPDIR"; then
                     echo "${RED}Error: Could not move the existing installation to the backup.${NC}"
                     rm -rf "$BACKUP_TMPDIR"
-                    exit 1
+                    exit1
                 fi
                 echo "${GREEN}Backup in $BACKUP_TMPDIR ${NC}"
                 break
@@ -160,13 +163,13 @@ if [ -e "$HOME/dxf2gcode" ] || [ -L "$HOME/dxf2gcode" ]; then
                     if ! cp -a "$HOME/dxf2gcode" "$BACKUP_TMPDIR/"; then
                         echo "${RED}Error: Could not copy the existing installation to the backup directory.${NC}"
                         rm -rf "$BACKUP_TMPDIR"
-                        exit 1
+                        exit1
                     fi
 
                     if ! mv "$HOME/dxf2gcode" "$HOME/$new_name"; then
                         echo "${RED}Error: Could not rename the existing installation.${NC}"
                         rm -rf "$BACKUP_TMPDIR"
-                        exit 1
+                        exit1
                     fi
 
                     break 2
