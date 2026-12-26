@@ -91,7 +91,7 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 if ! hash "$pyversion"; then
-    echo "${RED}$pyversion is not installed"
+    echo "${RED}$pyversion is not installed${NC}"
     exit1
 fi
 
