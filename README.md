@@ -1,6 +1,3 @@
-## This installer is currently still in the development phase!
-## Do not use on production systems!
-
 ```
 #################################
 # dxf2gcode Install Script V6.9 #
